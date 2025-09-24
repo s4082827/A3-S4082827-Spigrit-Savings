@@ -1,0 +1,125 @@
+:root {
+  --red: #F21B2D;
+  --blue: #6B98F2;
+  --lavender: #DAB9FE;
+  --yellow: #FDFD51;
+  --orange: #FF7A4D;
+  --black: #000000;
+  --white: #FFFFFF;
+  --pink: #FFD4D6;
+}
+*{
+    box-sizing: border-box;
+}
+html, body{
+    margin: 0 auto;
+    padding: 0;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+body {
+font-family: "Pangolin", cursive;
+  font-weight: 400;
+  font-style: normal;
+  background-color: var(--lavender);
+}
+.cta {
+    font-family: "Pangolin", cursive;
+    font-weight: 400;
+    font-style: normal;
+    padding: 0.5rem 2rem 1rem 2rem;
+    font-size: clamp(1.2rem, 5vw, 1.8rem);
+    position: absolute;
+    padding: 15px 40px;
+    font-size: 24px;
+    background: var(--orange);
+    border: none;
+    border-radius: 1rem;
+    cursor: pointer;
+    transition: all ease 0.3s;
+    box-shadow: black 0px 10px 0px 0px;
+    z-index: 1000;
+    top: 85%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+canvas {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 999;
+}
+.cta:hover {
+    box-shadow: black 0px 5px 0px 0px;
+    background-color: var(--red);
+}
+
+.cta:active {
+    box-shadow: black 0px 0px 0px 0px;
+}
+
+.cta a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.cta a:hover {
+    color: var(--white);
+
+}
+#instruction-text {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--black);
+    text-align: center;
+    z-index: 20;
+    font-size: clamp(1.2rem, 5vw, 1.8rem);
+}
+
+#counter {
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    position: absolute;
+    font-family: "Darumadrop One", sans-serif;
+    font-size: clamp(3rem, 3vw, 4rem);
+    line-height: 1.2;
+    color: var(--black);
+    text-align: center;
+    z-index: 20;
+    width: 93vw;
+
+}
+
+#congratulations {
+    position: absolute;
+    top: 20%;
+    font-size: clamp(1.2rem, 5vw, 1.8rem);
+    color: var(--black);
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 20;
+    width: 93vw;
+}
+a {
+    color: inherit;
+    text-decoration: none;
+}
+@media (max-width: 616px) {
+    #congratulations {
+    top: clamp(20%, 20vh, 15%);
+
+    
+}
+#counter {
+    top: clamp(5%, 10vh, 15%);
+}
+}
+#fadeOverlay {
+    transition: opacity 2.25s ease;
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stage 1</title>
+    <link rel="stylesheet" type="text/css" href="stage1.css">
+    <script src="libraries/p5.min.js"></script>
+    <script src="libraries/p5.sound.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Pangolin&display=swap" rel="stylesheet">
+  </head>
+
+  <body>
+    <!-- HUD -->
+    <div id="hud" style="display:none;">
+      <ul id="hud-list">
+        <li id="back-button"><a href="index.html">Back Home</a></li>
+        <li><span id="counter">Collected: 0</span></li>
+        <li><span id="timer">Time left: 10</span></li>
+      </ul>
+    </div>
+
+    <!-- Dialogue -->
+    <div id="dialogue" class="hud-bottom" style="display:none;">
+      <span id="dialogue-text"></span>
+    </div>
+
+    <div id="skip"  style="display:none;">
+      <div class="cta" id="skipButton">Skip</div>
+    </div>
+
+    <!-- Pig image preload (hidden) -->
+    <img id="pig-img" src="images/pig.gif" style="display:none;" alt="Pig" />
+
+    <script src="stage1.js"></script>
+    <script>
+      // Save score and pig size, then go to stage 2 on skip
+      document.addEventListener('DOMContentLoaded', function() {
+        var skipBtn = document.getElementById('skipButton');
+        if (skipBtn) {
+          skipBtn.onclick = function() {
+            // Save collected score and pig size for Stage 2
+            localStorage.setItem('stage1Score', window.collected || 0);
+            localStorage.setItem('stage1PigSize', window.boxSize || 100);
+            window.location.href = 'stage2.html';
+          };
+        }
+      });
+    </script>
+
+    <!-- Start Screen Overlay (now above canvas) -->
+    <div class="overlay" id="startScreen" style="display: flex;">
+      <div class="panel">
+        <h1>STAGE 1: COLLECTING</h1>
+        <p>In this first stage, please be patient and collect as many coins as possible! Having a strong foundation will help you a lot in the next stages.</p>
+        <p><strong>Hover</strong> around or <strong>Click</strong> on the coins to collect!</p>
+        <button class="cta" id="startButton">Start</button>
+      </div>
+    </div>
+
+    <!-- End Screen Overlay (now above canvas) -->
+    <div class="overlay" id="endScreen" style="display:none;">
+      <div class="panel">
+        <h1 id="finalScore" style="margin-bottom:1rem;">You have collected: 0 coins</h1>
+        <p>Patience is Key! Gut job!</p>
+        <button class="cta" id="next" onclick="window.location.href='stage2.html'">Next Stage</button>
+      </div>
+    </div>
+  </body>
+</html>

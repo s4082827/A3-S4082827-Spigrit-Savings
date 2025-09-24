@@ -1,0 +1,264 @@
+:root {
+    --red: #F21B2D;
+    --blue: #6B98F2;
+    --lavender: #DAB9FE;
+    --yellow: #FDFD51;
+    --orange: #FF7A4D;
+    --black: #000000;
+    --white: #FFFFFF;
+    --pink: #FFD4D6;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    font-family: "Pangolin", cursive;
+    font-weight: 400;
+    font-style: normal;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+    font-size: clamp(1.2rem, 5vw, 1.8rem);
+
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+canvas {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+
+h1 {
+    font-family: "Darumadrop One", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 3rem;
+    margin: 1rem;
+    color: var(--black);
+}
+p{
+    font-size: clamp(1.2rem, 5vw, 1.8rem);
+    margin: 0;
+    color: var(--black);
+}
+strong{
+    color: var(--red);
+}
+#hud {
+    margin: 0 auto;
+    width: 100%;
+    position: absolute;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    border-radius: 12px;
+    justify-content: center;
+    align-items: center;
+}
+
+#hud-list {
+
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    align-items: center;
+    list-style: none;
+    margin: 0 auto;
+    padding: 1rem;
+
+}
+
+#hud-list li {
+    font-size: clamp(1.2rem, 5vw, 1.8rem);
+    background: var(--pink);
+    padding: 1rem;
+    border-radius: 12px;
+    color: var(--black);
+    box-shadow: var(--black) 0px 1vh 0px 0px;
+
+
+
+}
+
+/* Start screen overlay */
+#startScreen {
+    position: absolute;
+    z-index: 20;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+
+
+.cta {
+    font-family: "Pangolin", cursive;
+    font-weight: 400;
+    font-style: normal;
+    padding: 0.5rem 2rem 1rem 2rem;
+    font-size: clamp(1.2rem, 5vw, 1.8rem);
+    position: relative;
+    padding: 15px 40px;
+    font-size: 24px;
+    background: var(--orange);
+    border: none;
+    border-radius: 1rem;
+    cursor: pointer;
+    transition: all ease 0.3s;
+    box-shadow: black 0px 10px 0px 0px;
+    margin: 1rem;
+}
+
+.cta:hover {
+    box-shadow: black 0px 5px 0px 0px;
+    transform: translateY(5px);
+}
+
+.cta:active {
+    box-shadow: black 0px 0px 0px 0px;
+    transform: translateY(6px);
+}
+
+.cta a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.cta a:hover {
+    color: var(--white);
+
+}
+
+#startScreen,
+#hud,
+#transitionOverlay,
+#endScreen {
+    position: absolute;
+    z-index: 20;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+/* Overlay and panel styles for modals */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.panel {
+    width: 92%;
+    max-width: 800px;
+    background: var(--pink);
+    border-radius: 32px;
+    box-shadow: black 0px 10px 0px 0px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 32px;
+    text-align: center;
+}
+
+#dialogue {
+    position: fixed;
+    bottom: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    text-align: center;
+    max-width: 80%;
+}
+
+#dialogue-text {
+    font-size: clamp(1.2rem, 5vw, 1.8rem);
+    color: var(--white);
+    margin: 0;
+}
+
+#skip {
+    position: absolute;
+    left: 50%;
+    bottom: 5%;
+    transform: translateX(-50%);
+    z-index: 31;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+
+}
+#startButton, #skipButton, #next {
+    font-size: clamp(1.2rem, 5vw, 1.8rem);
+}
+#startButton a, #back-button a, #skipButton a, #next a {
+    text-decoration: none;
+    color: inherit;
+}
+#startButton:hover, #back-button:hover, #skipButton:hover, #next:hover {
+    color: var(--white);
+    background-color: var(--red);
+    box-shadow: black 0px 5px 0px 0px;
+    transform: translateY(5px);
+    transition: all ease 0.3s;
+}
+#startButton:active, #back-button:active, #skipButton:active, #next:active {
+    box-shadow: black 0px 0px 0px 0px;
+    transform: translateY(6px);
+}
+a {
+    color: inherit;
+    text-decoration: none;
+}
+@media (max-width: 768px) {
+    #hud {
+        top: 0 !important;
+        left: 0 !important;
+        transform: none !important;
+        margin: 0 !important;
+        padding: 0 1rem;
+        border-radius: 0 0 12px 12px !important;
+    }
+    #hud-list {
+        justify-content: center;
+        width: 100vw;
+        padding-left: 0;
+        padding-right: 0;
+    }
+    #hud-list li {
+        font-size: clamp(1rem, 3vw, 1.3rem);
+    }
+    h1 {
+        font-size: clamp(2.5rem, 6vw, 3rem);
+    }
+
+}
+@media (max-width: 1024px) {
+    #hud {
+
+    top: 3%;
+}
+}

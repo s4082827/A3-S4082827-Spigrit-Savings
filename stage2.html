@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stage 2</title>
+    <link rel="stylesheet" type="text/css" href="stage2.css">
+    <script src="libraries/p5.min.js"></script>
+    <script src="libraries/p5.sound.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Pangolin&display=swap" rel="stylesheet">
+    <!-- Removed inline <style> block, now in stage2.css -->
+  </head>
+
+  <body>
+    <!-- HUD (shown during phases) -->
+    <div id="hud" style="display:none;">
+      <ul id="hud-list">
+        <li id="back-button"><a href="index.html">Back Home</a></li>
+        <li><span id="counter">Coins Left: 0</span></li>
+        <li><span id="timer">Time left: 20</span></li>
+      </ul>
+    </div>
+
+    <!-- Pig image preload (hidden) -->
+    <img id="pig-img" src="images/pig.gif" style="display:none;" alt="Pig" />
+    
+    <!-- Dialogue Text -->
+    <div id="dialogue" style="display: none;">
+      <p id="dialogue-text"></p>
+    </div>
+    
+    <div id="arrowButtons">
+    <button class="cta arrow-btn" id="leftArrow">L</button>
+    <button class="cta arrow-btn" id="rightArrow">R</button>
+    </div>
+
+    <!-- Start Screen Overlay (now above canvas) -->
+    <div id="startScreen" class="overlay" style="display: flex;">
+      <div class="panel">
+        <h1>STAGE 2: BALANCING</h1>
+        <p>Time to share your emotional coins! Every little bit you give to your piggy pals may come back as positive energy!</p>
+        <p>You can choose to dodge the drain or give each piggy pal <strong>at least 5 coins</strong> to get a surprise gift in the end!</p>
+        <p><strong>Press left/right arrows</strong> or <strong>L/R buttons</strong> on touchscreens to rotate your pig.</p>
+        <button class="cta" id="startButton">Start</button>
+      </div>
+    </div>
+
+    <!-- Transition overlay (low-opacity screen between phases) -->
+    <div id="transitionOverlay" class="overlay" style="display:none; background:rgba(0,0,0,0.4);">
+      <div class="panel" style="height:auto;">
+        <div id="transitionText" >Phase complete</div>
+        <div id="continue">Press <strong>Space</strong> to continue</div>
+      </div>
+    </div>
+
+    <!-- End Screen Overlay (now above canvas) -->
+    <div id="endScreen" class="overlay" style="display:none;">
+      <div class="panel">
+        <h1 id="finalScore" style="margin-bottom: 3rem;">Time's up! Final Score: <span style="color: var(--red);">0</span></h1>
+        <div>
+          <button class="cta" id="toStage3">Next Stage</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lose Screen Overlay -->
+    <div class="overlay" id="loseScreen" style="display:none;">
+      <div class="panel">
+        <h1><span style="color: var(--red);">You Lose</span></h1>
+        <p>You should collect more coins!</p>
+        <button class="cta" id="retryButton" onclick="window.location.href='stage1.html'">Go back to Stage 1</button>
+      </div>
+    </div>
+    <script src="stage2.js"></script>
+  </body>
+</html>
